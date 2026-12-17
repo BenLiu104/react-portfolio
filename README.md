@@ -23,15 +23,15 @@ N/A
 1. Go to URL https://benliu104.github.io/react-portfolio/
    ![](./src/images/homepage-pic.png)
 
-2. The page contain 4 sections: About me, portfolio, contact & resume
+2. The page contains 3 sections: About, Portfolio & Resume. Each section has its own URL (e.g. `#portfolio`), so refresh and the browser back button work as expected.
 
-3. 'About me' section presents a simply introduction of me.
+3. 'About' section presents a short introduction, with quick links to my work and resume.
 
-4. 'portfolio' section displays 6 of my application.
+4. 'Portfolio' section displays my applications with live demo and source code links.
 
-5. 'contact' section provide a contact form to contact me.
+5. 'Resume' section presents my experience, core expertise, education and certifications, and lets you view or download my resume (`public/Ben_Liu_CV_2026.pdf`).
 
-6. 'resume' section presents my skill set on web developing and you can download my resume.
+6. Contact links (email, GitHub, LinkedIn, Twitter) are in the footer.
 
 ## Credits
 
