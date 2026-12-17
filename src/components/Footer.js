@@ -1,34 +1,44 @@
-import React, { useState } from 'react';
+import React from 'react';
 import githubIcon from '../images/github-sign.png';
 import linkedinIcon from '../images/001-linkedin.png';
 import twitterIcon from '../images/twitter.svg';
 import emailIcon from '../images/email-icon.png';
 
-export default function Footer(props) {
+const links = [
+  { href: 'mailto:liumanben1990@gmail.com', icon: emailIcon, label: 'Email' },
+  { href: 'https://github.com/BenLiu104', icon: githubIcon, label: 'GitHub' },
+  {
+    href: 'https://www.linkedin.com/in/benliu04/',
+    icon: linkedinIcon,
+    label: 'LinkedIn',
+  },
+  { href: 'https://twitter.com/liumanpan', icon: twitterIcon, label: 'Twitter' },
+];
+
+export default function Footer() {
   return (
-    <footer className="bg-light text-center  sticky-bottom">
-      <div>
-        <a href="mailto:liumanben1990@gmail.com" className="mx-1">
-          <img src={emailIcon} width="25px" alt="github"></img>
-        </a>
-        <a href="https://github.com/BenLiu104" className="mx-1">
-          <img src={githubIcon} width="25px" alt="github"></img>
-        </a>
-        <a
-          href="https://www.linkedin.com/in/ben-liu-543487188/"
-          className="mx-1"
-        >
-          <img src={linkedinIcon} width="25px" alt="linkedin"></img>
-        </a>
-        <a href="https://twitter.com/liumanpan" className="mx-1">
-          <img src={twitterIcon} alt="Bootstrap" width="25" />
-        </a>
-      </div>
-      <div
-        className="text-center p-3 mt-2"
-        style={{ backgroundColor: 'rgba(0, 0, 0, 0.2)' }}
-      >
-        © {new Date().getFullYear()} Copyright
+    <footer className="site-footer">
+      <div className="container py-4 text-center">
+        <p className="fw-semibold mb-3">Let's connect</p>
+        <div className="d-flex justify-content-center gap-3 mb-3">
+          {links.map(({ href, icon, label }) => (
+            <a
+              key={label}
+              href={href}
+              className="social-link"
+              aria-label={label}
+              title={label}
+              {...(href.startsWith('http')
+                ? { target: '_blank', rel: 'noreferrer' }
+                : {})}
+            >
+              <img src={icon} width="24" height="24" alt="" />
+            </a>
+          ))}
+        </div>
+        <small className="text-secondary">
+          © {new Date().getFullYear()} Ben Liu
+        </small>
       </div>
     </footer>
   );

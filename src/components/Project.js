@@ -1,45 +1,50 @@
 import React from 'react';
-import githubIcon from '../images/github-sign.png';
-import './pages/Portfolio.css';
-export default function Project({ title, url, image, Repo, Skills }) {
-  const style = {
-    width: '100%',
-    height: '20rem',
-    objectFit: 'cover',
-  };
 
+export default function Project({ title, description, url, image, repo, skills }) {
   return (
-    <div className="col p-4">
-      <div className="card custom-project">
-        <img
-          src={image}
-          className="card-img-top border"
-          alt={title}
-          style={style}
-        />
-        <div className="card-body">
-          <h4 className="card-title">{title}</h4>
-          <p className="card-text">Skills: {Skills}</p>
-          <div className="text-end">
+    <div className="col">
+      <article className="card project-card h-100">
+        <a
+          href={url}
+          target="_blank"
+          rel="noreferrer"
+          className="project-thumb"
+          aria-label={`Open ${title} live demo (opens in new tab)`}
+        >
+          <img src={image} alt={`Screenshot of ${title}`} loading="lazy" />
+        </a>
+        <div className="card-body d-flex flex-column">
+          <h3 className="h5 card-title">{title}</h3>
+          {description && (
+            <p className="card-text text-secondary">{description}</p>
+          )}
+          <ul className="skill-list mb-4">
+            {skills.map((skill) => (
+              <li key={skill} className="skill-badge">
+                {skill}
+              </li>
+            ))}
+          </ul>
+          <div className="d-flex gap-2 mt-auto">
             <a
               href={url}
-              className="card-text"
+              className="btn btn-accent btn-sm"
               target="_blank"
               rel="noreferrer"
             >
-              <span>Go to Application</span>
+              Live demo ↗
             </a>
             <a
-              href={Repo}
-              className="card-text mx-3"
+              href={repo}
+              className="btn btn-outline-dark btn-sm"
               target="_blank"
               rel="noreferrer"
             >
-              <img src={githubIcon} alt="" width="20px"></img>
+              Source code
             </a>
           </div>
         </div>
-      </div>
+      </article>
     </div>
   );
 }

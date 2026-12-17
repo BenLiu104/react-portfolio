@@ -1,34 +1,52 @@
-import React from 'react';
+import React, { useState } from 'react';
 
-export default function Navigation({ currentPage, setCurrent }) {
+export const PAGES = [
+  { id: 'about', label: 'About' },
+  { id: 'portfolio', label: 'Portfolio' },
+  { id: 'resume', label: 'Resume' },
+];
+
+export default function Navigation({ currentPage }) {
+  const [open, setOpen] = useState(false);
+
   return (
-    <ul className="nav nav-tabs">
-      <li className="nav-item" onClick={() => setCurrent('About')}>
-        <a
-          href="#About"
-          className={currentPage === 'About' ? 'nav-link active' : 'nav-link'}
-        >
-          About me
+    <nav className="navbar navbar-expand-md navbar-dark site-nav sticky-top">
+      <div className="container">
+        <a className="navbar-brand fw-bold" href="#about">
+          Ben<span className="text-accent">.</span>Liu
         </a>
-      </li>
-      <li className="nav-item" onClick={() => setCurrent('Portfolio')}>
-        <a
-          href="#Portfolio"
-          className={
-            currentPage === 'Portfolio' ? 'nav-link active' : 'nav-link'
-          }
+        <button
+          className="navbar-toggler"
+          type="button"
+          aria-controls="main-nav"
+          aria-expanded={open}
+          aria-label="Toggle navigation"
+          onClick={() => setOpen(!open)}
         >
-          Portfolio
-        </a>
-      </li>
-      <li className="nav-item" onClick={() => setCurrent('Resume')}>
-        <a
-          href="#Resume"
-          className={currentPage === 'Resume' ? 'nav-link active' : 'nav-link'}
+          <span className="navbar-toggler-icon"></span>
+        </button>
+        <div
+          className={`collapse navbar-collapse${open ? ' show' : ''}`}
+          id="main-nav"
         >
-          Resume
-        </a>
-      </li>
-    </ul>
+          <ul className="navbar-nav ms-auto">
+            {PAGES.map(({ id, label }) => (
+              <li className="nav-item" key={id}>
+                <a
+                  href={`#${id}`}
+                  className={`nav-link px-3${
+                    currentPage === id ? ' active' : ''
+                  }`}
+                  aria-current={currentPage === id ? 'page' : undefined}
+                  onClick={() => setOpen(false)}
+                >
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </nav>
   );
 }
